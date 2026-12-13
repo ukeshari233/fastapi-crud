@@ -80,6 +80,7 @@ def sort(sort_by: str = Query(..., description="Sort by age")):
 
     data = load_data() # LOAD
 
+   
     sorted_data = sorted( # SORT
         data.values(),
         key=lambda x: x.get(sort_by),
@@ -145,5 +146,6 @@ def update(pateint_id:str,updated_data:UpdatedInfo):
     save_data(data)
 
     return JSONResponse(status_code=200,content={"message":"Data patient updated successfully"})    
+
 
 
